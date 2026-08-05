@@ -16,10 +16,11 @@
 // دي) في المرة الواحدة.
 //
 // الوظيفة: يراقب حدث تغيير معلومات الجروب في كل الجروبات اللي البوت
-// عضو فيها. لو حصلت ترقية/تنزيل أدمن، يعلن في الجروب نفسه (بالظبط زي
-// البوت الأصلي)، وبعدين لو الجروب ده مفعّل فيه تنبيه خاص للمالك
-// (admin_change_notify_owner جوه bot_data.json)، يبعت نسخة من نفس
-// الرسالة في الخاص لصاحب البوت.
+// عضو فيها. لو حصلت ترقية/تنزيل أدمن، البوت مبيعلنش بأي حاجة في الجروب
+// نفسه خالص. لو الجروب ده مفعّل فيه تنبيه خاص للمالك (admin_change_notify_owner
+// جوه bot_data.json)، يبعت رسالة في الخاص لصاحب البوت بس (بالظبط زي ما
+// البوت الأصلي بيعمل مع تنبيه المالك). لو مش مفعّل، مفيش أي تنبيه بيتبعت
+// خالص — لا في الجروب ولا في الخاص.
 //
 // ملحوظة: تفعيل/إيقاف التنبيه لجروب معيّن (أوامر ..... و .ايقاف_.....
 // في البوت الأصلي) مش متضمّن هنا — ده أمر مالك بس، متعمدين سبناه في
@@ -354,7 +355,6 @@ func handleGroupPromote(evt *events.GroupInfo) {
 			text += "\nبواسطة: @" + byUser
 			mentioned = append(mentioned, evt.Sender.String())
 		}
-		sendMention(evt.JID, text, mentioned)
 		notifyOwnerAdminChange(evt.JID, text, mentioned)
 	}
 }
@@ -371,7 +371,6 @@ func handleGroupDemote(evt *events.GroupInfo) {
 			text += "\nبواسطة: @" + byUser
 			mentioned = append(mentioned, evt.Sender.String())
 		}
-		sendMention(evt.JID, text, mentioned)
 		notifyOwnerAdminChange(evt.JID, text, mentioned)
 	}
 }
